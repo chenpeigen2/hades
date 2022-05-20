@@ -10,5 +10,5 @@
 rootProject.name = "hades"
 include("annotation")
 include("gradle-plugin")
-include("processor")
+include("core")
 include("verifier")
