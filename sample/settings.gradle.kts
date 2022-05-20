@@ -7,14 +7,8 @@
  * in the user manual at https://docs.gradle.org/7.4.2/userguide/multi_project_builds.html
  */
 
-pluginManagement {
-    repositories {
-        mavenCentral()
-        google()
-        gradlePluginPortal()
-    }
-}
-
 rootProject.name = "sample"
 include(":library")
 include(":app")
+
+includeBuild("..")

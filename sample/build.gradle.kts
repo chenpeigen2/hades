@@ -5,6 +5,14 @@
  * Learn more about Gradle by exploring our samples at https://docs.gradle.org/7.4.2/samples
  */
 
-plugins {
-    id("com.android.application") version "7.0.0" apply false
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:7.0.4")
+        classpath("com.miui.hades:gradle-plugin")
+    }
 }

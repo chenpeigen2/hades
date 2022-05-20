@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    `java-gradle-plugin`
 }
 
 group = "com.miui.hades"
@@ -9,7 +10,19 @@ repositories {
     mavenCentral()
 }
 
+gradlePlugin {
+    plugins {
+        create("com.miui.hades") {
+            id = "com.miui.hades"
+            displayName = "plugin to resolve hidden api dependencies"
+            description = "expose hidden api"
+            implementationClass = "com.miui.hades.Plugin"
+        }
+    }
+}
+
 dependencies {
+    implementation(gradleApi())
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.8.1")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.8.1")
 }
