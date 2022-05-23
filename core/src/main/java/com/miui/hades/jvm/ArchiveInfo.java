@@ -12,6 +12,10 @@ public class ArchiveInfo {
         this.classes = classes;
     }
 
+    public ArchiveInfo(List<ClassInfo> classes) {
+        this.classes = classes;
+    }
+
     public List<ClassInfo> getClasses() {
         return classes;
     }

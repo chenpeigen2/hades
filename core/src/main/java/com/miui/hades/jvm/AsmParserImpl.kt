@@ -47,7 +47,8 @@ private class AsmParserImpl : ArchiveParser {
         node.visibleAnnotations?.forEach { annotation ->
             annotations.add(parseClassAnnotation(annotation, true))
         }
-        return ClassInfo(node.name, annotations)
+
+        return ClassInfo(node.name, annotations, node.nestHostClass != null || node.outerClass != null)
     }
 
     private fun parseClassAnnotation(node: AnnotationNode, visible: Boolean): AnnotationInfo {

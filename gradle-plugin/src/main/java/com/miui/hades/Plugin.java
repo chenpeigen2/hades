@@ -14,13 +14,28 @@ public class Plugin implements org.gradle.api.Plugin<Project> {
     @Override
     public void apply(Project target) {
         FileCollection registry = target.getConfigurations().create("hiddenApi");
-        target.getTasks().register("dumpClasses", task -> {
+        target.getTasks().register("dumpRegistryClasses", task -> {
             task.setGroup("hidden-api");
             task.doLast(exec -> {
                 for (File f : exec.getInputs().getFiles()) {
                     task.getLogger().warn("dump classes in {}", f);
                     ArchiveInfo archive = Parser.INSTANCE.parse(f);
                     for (ClassInfo classInfo : archive.getClasses()) {
+                        task.getLogger().warn("{}", classInfo.getName());
+                    }
+                }
+            });
+            task.getInputs().files(registry);
+        });
+
+        target.getTasks().register("dumpHiddenApiClasses", task -> {
+            task.setGroup("hidden-api");
+            task.doLast(exec -> {
+                for (File f : exec.getInputs().getFiles()) {
+                    task.getLogger().warn("dump classes in {}", f);
+                    ArchiveInfo archive = Parser.INSTANCE.parse(f);
+                    ArchiveInfo hiddenApi = SubstitutionProcessor.INSTANCE.consume(archive);
+                    for (ClassInfo classInfo : hiddenApi.getClasses()) {
                         task.getLogger().warn("{}", classInfo.getName());
                     }
                 }
