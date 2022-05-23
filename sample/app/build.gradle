@@ -3,6 +3,11 @@ apply {
     plugin("com.miui.hades")
 }
 
+repositories {
+    google()
+    mavenCentral()
+}
+
 android {
     compileSdk 30
 
@@ -30,6 +35,7 @@ android {
 
 dependencies {
     hiddenApi(project(":library"))
+    //noinspection GradleCompatible
     implementation 'com.android.support:appcompat-v7:28.0.0'
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
