@@ -4,6 +4,7 @@ import org.objectweb.asm.ClassReader
 import org.objectweb.asm.Opcodes
 import org.objectweb.asm.tree.AnnotationNode
 import org.objectweb.asm.tree.ClassNode
+import org.objectweb.asm.tree.MethodNode
 import java.io.File
 import java.util.jar.JarEntry
 import java.util.jar.JarFile
@@ -39,6 +40,7 @@ private class AsmParserImpl : ArchiveParser {
 
     private fun parseClass(node: ClassNode): ClassInfo {
         val annotations = mutableListOf<AnnotationInfo>()
+        val methods = mutableListOf<MethodInfo>()
 
         node.invisibleAnnotations?.forEach { annotation ->
             annotations.add(parseClassAnnotation(annotation, false))
@@ -48,7 +50,16 @@ private class AsmParserImpl : ArchiveParser {
             annotations.add(parseClassAnnotation(annotation, true))
         }
 
-        return ClassInfo(node.name, annotations, node.nestHostClass != null || node.outerClass != null)
+        node.methods?.forEach { method ->
+            methods.add(parseClassMethod(method))
+        }
+
+        return ClassInfo(
+            node.name,
+            annotations,
+            node.nestHostClass != null || node.outerClass != null,
+            methods
+        )
     }
 
     private fun parseClassAnnotation(node: AnnotationNode, visible: Boolean): AnnotationInfo {
@@ -58,5 +69,22 @@ private class AsmParserImpl : ArchiveParser {
             values[node.values[i] as String] = node.values[i + 1]
         }
         return AnnotationInfo(node.desc, values, visible)
+    }
+
+    private fun parseClassMethod(node: MethodNode): MethodInfo {
+        // annotation
+        val annotations = mutableListOf<AnnotationInfo>()
+        node.invisibleAnnotations?.forEach { annotation ->
+            annotations.add(parseClassAnnotation(annotation, false))
+        }
+        node.visibleAnnotations?.forEach { annotation ->
+            annotations.add(parseClassAnnotation(annotation, true))
+        }
+
+        val localVariables = mutableListOf<LocalVariableInfo>()
+        node.localVariables?.forEach {
+            localVariables.add(LocalVariableInfo(it.index, it.name, it.desc))
+        }
+        return MethodInfo(node.name, node.desc, node.access, annotations, localVariables)
     }
 }

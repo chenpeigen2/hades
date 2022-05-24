@@ -6,11 +6,13 @@ public class ClassInfo {
     private String name;
     private List<AnnotationInfo> annotations;
     private boolean enclosed;
+    private List<MethodInfo> methods;
 
-    ClassInfo(String name, List<AnnotationInfo> annotations, boolean enclosed) {
+    ClassInfo(String name, List<AnnotationInfo> annotations, boolean enclosed, List<MethodInfo> methods) {
         this.name = name;
         this.annotations = annotations;
         this.enclosed = enclosed;
+        this.methods = methods;
     }
 
     public String getName() {
@@ -26,7 +28,7 @@ public class ClassInfo {
     }
 
     public ClassInfo rename(String newName) {
-        return new ClassInfo(newName, annotations, enclosed);
+        return new ClassInfo(newName, annotations, enclosed, methods);
     }
 
     public boolean isEnclosed() {
@@ -35,5 +37,9 @@ public class ClassInfo {
 
     public String getPackageName() {
         return name.substring(0, name.lastIndexOf('/'));
+    }
+
+    public List<MethodInfo> getMethods() {
+        return methods;
     }
 }
