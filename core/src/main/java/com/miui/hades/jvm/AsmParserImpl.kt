@@ -56,6 +56,7 @@ private class AsmParserImpl : ArchiveParser {
 
         return ClassInfo(
             node.name,
+            node.access,
             annotations,
             node.nestHostClass != null || node.outerClass != null,
             methods
