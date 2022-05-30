@@ -8,13 +8,15 @@ public class ClassInfo {
     private List<AnnotationInfo> annotations;
     private boolean enclosed;
     private List<MethodInfo> methods;
+    private String signature;
 
-    ClassInfo(String name, int access, List<AnnotationInfo> annotations, boolean enclosed, List<MethodInfo> methods) {
+    ClassInfo(String name, int access, List<AnnotationInfo> annotations, boolean enclosed, String signature, List<MethodInfo> methods) {
         this.name = name;
         this.access = access;
         this.annotations = annotations;
         this.enclosed = enclosed;
         this.methods = methods;
+        this.signature = signature;
     }
 
     public String getName() {
@@ -30,7 +32,7 @@ public class ClassInfo {
     }
 
     public ClassInfo rename(String newName) {
-        return new ClassInfo(newName, access, annotations, enclosed, methods);
+        return new ClassInfo(newName, access, annotations, enclosed, signature, methods);
     }
 
     public boolean isEnclosed() {
@@ -47,5 +49,9 @@ public class ClassInfo {
 
     public int getAccess() {
         return access;
+    }
+
+    public String getSignature() {
+        return signature;
     }
 }

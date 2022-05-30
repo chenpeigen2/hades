@@ -55,11 +55,12 @@ private class AsmParserImpl : ArchiveParser {
         }
 
         return ClassInfo(
-            node.name,
-            node.access,
-            annotations,
-            node.nestHostClass != null || node.outerClass != null,
-            methods
+                node.name,
+                node.access,
+                annotations,
+                node.nestHostClass != null || node.outerClass != null,
+                node.signature,
+                methods
         )
     }
 
