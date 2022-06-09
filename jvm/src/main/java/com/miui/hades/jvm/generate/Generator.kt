@@ -1,4 +1,4 @@
-package com.miui.hades.deps
+package com.miui.hades.jvm.generate
 
 import com.miui.hades.jvm.ClassInfo
 import com.miui.hades.jvm.MethodInfo

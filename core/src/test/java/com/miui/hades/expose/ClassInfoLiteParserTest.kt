@@ -1,6 +1,5 @@
 package com.miui.hades.expose
 
-import com.miui.hades.jvm.ContextImpl
 import com.miui.hades.jvm.Parser
 import com.miui.hades.jvm.TypeId
 import com.miui.hades.utils.RecordingDiagnose
@@ -11,7 +10,7 @@ internal class ClassInfoLiteParserTest {
 
     @Test
     fun parseHiddenClasses() {
-        val classInfo = Parser.parseClass(ContextImpl::class.java.getResourceAsStream("ContextImpl.class"))
+        val classInfo = Parser.parseClass(javaClass.getResourceAsStream("ContextImpl.class"))
         val info = ClassInfoLiteParser.parseHiddenClass(classInfo, RecordingDiagnose())
         Assertions.assertEquals(
             ClassInfoLite(

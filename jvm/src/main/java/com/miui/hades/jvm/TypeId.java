@@ -1,7 +1,5 @@
 package com.miui.hades.jvm;
 
-import java.util.Objects;
-
 import static org.objectweb.asm.Type.getObjectType;
 import static org.objectweb.asm.Type.getType;
 
