@@ -6,6 +6,7 @@ import org.objectweb.asm.tree.AnnotationNode
 import org.objectweb.asm.tree.ClassNode
 import org.objectweb.asm.tree.MethodNode
 import java.io.File
+import java.io.InputStream
 import java.util.jar.JarEntry
 import java.util.jar.JarFile
 
@@ -13,7 +14,7 @@ fun useAsmParser() {
     Parser.setDefault(AsmParserImpl())
 }
 
-private class AsmParserImpl : ArchiveParser {
+private class AsmParserImpl : BytecodeParser {
     override fun parse(archiveFile: File): ArchiveInfo {
         require(archiveFile.exists()) { "jar file do not exist" }
 
@@ -29,12 +30,16 @@ private class AsmParserImpl : ArchiveParser {
         }
     }
 
+    override fun parseClass(input: InputStream): ClassInfo {
+        val reader = ClassReader(input)
+        val node = ClassNode(Opcodes.ASM9)
+        reader.accept(node, 0)
+        return parseClass(node)
+    }
+
     private fun parseClass(jarFile: JarFile, classEntry: JarEntry): ClassInfo {
         jarFile.getInputStream(classEntry).use {
-            val reader = ClassReader(it)
-            val node = ClassNode(Opcodes.ASM9)
-            reader.accept(node, 0)
-            return parseClass(node)
+            return parseClass(it)
         }
     }
 

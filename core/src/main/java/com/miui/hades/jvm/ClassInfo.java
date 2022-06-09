@@ -1,6 +1,7 @@
 package com.miui.hades.jvm;
 
 import java.util.List;
+import java.util.Objects;
 
 public class ClassInfo {
     private String internalName;
@@ -53,5 +54,30 @@ public class ClassInfo {
 
     public String getSignature() {
         return signature;
+    }
+
+    @Override
+    public String toString() {
+        return "ClassInfo{" +
+                "internalName='" + internalName + '\'' +
+                ", access=" + access +
+                ", annotations=" + annotations +
+                ", enclosed=" + enclosed +
+                ", methods=" + methods +
+                ", signature='" + signature + '\'' +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ClassInfo classInfo = (ClassInfo) o;
+        return access == classInfo.access && enclosed == classInfo.enclosed && internalName.equals(classInfo.internalName) && annotations.equals(classInfo.annotations) && methods.equals(classInfo.methods) && Objects.equals(signature, classInfo.signature);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(internalName);
     }
 }

@@ -1,6 +1,7 @@
 package com.miui.hades.jvm;
 
 import java.util.List;
+import java.util.Objects;
 
 public class MethodInfo {
     private String name;
@@ -36,5 +37,29 @@ public class MethodInfo {
 
     public List<LocalVariableInfo> getLocalVariables() {
         return localVariables;
+    }
+
+    @Override
+    public String toString() {
+        return "MethodInfo{" +
+                "name='" + name + '\'' +
+                ", descriptor='" + descriptor + '\'' +
+                ", access=" + access +
+                ", annotations=" + annotations +
+                ", localVariables=" + localVariables +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        MethodInfo that = (MethodInfo) o;
+        return access == that.access && name.equals(that.name) && descriptor.equals(that.descriptor) && annotations.equals(that.annotations) && localVariables.equals(that.localVariables);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, descriptor);
     }
 }
