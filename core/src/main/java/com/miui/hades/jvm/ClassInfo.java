@@ -3,15 +3,15 @@ package com.miui.hades.jvm;
 import java.util.List;
 
 public class ClassInfo {
-    private String name;
+    private String internalName;
     private int access;
     private List<AnnotationInfo> annotations;
     private boolean enclosed;
     private List<MethodInfo> methods;
     private String signature;
 
-    ClassInfo(String name, int access, List<AnnotationInfo> annotations, boolean enclosed, String signature, List<MethodInfo> methods) {
-        this.name = name;
+    ClassInfo(String internalName, int access, List<AnnotationInfo> annotations, boolean enclosed, String signature, List<MethodInfo> methods) {
+        this.internalName = internalName;
         this.access = access;
         this.annotations = annotations;
         this.enclosed = enclosed;
@@ -19,12 +19,12 @@ public class ClassInfo {
         this.signature = signature;
     }
 
-    public String getName() {
-        return name;
+    public String getInternalName() {
+        return internalName;
     }
 
     public String getSimpleName() {
-        return name.substring(name.lastIndexOf('/') + 1);
+        return internalName.substring(internalName.lastIndexOf('/') + 1);
     }
 
     public List<AnnotationInfo> getAnnotations() {
@@ -40,7 +40,7 @@ public class ClassInfo {
     }
 
     public String getPackageName() {
-        return name.substring(0, name.lastIndexOf('/'));
+        return internalName.substring(0, internalName.lastIndexOf('/'));
     }
 
     public List<MethodInfo> getMethods() {

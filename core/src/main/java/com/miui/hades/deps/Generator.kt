@@ -18,7 +18,7 @@ object Generator {
         val classNode = ClassNode()
         classNode.version = Opcodes.V1_8
         classNode.access = access
-        classNode.name = name
+        classNode.name = internalName
         classNode.signature = signature
         classNode.superName = "java/lang/Object"
         methods?.forEach {

@@ -24,14 +24,14 @@ object SubstitutionProcessor {
         }
 
         packageSubstitutionSpecs.sortByDescending(SubstitutionSpec::sourceName)
-        classes.sortByDescending(ClassInfo::getName)
+        classes.sortByDescending(ClassInfo::getInternalName)
 
         val apiClassesList = mutableListOf<ClassInfo>()
         var i = 0
         for (spec in packageSubstitutionSpecs) {
             while (i < classes.size) {
                 val classInfo = classes[i]
-                if (classInfo.name.startsWith(spec.sourceName) && classInfo.name[spec.sourceName.length] == '/') {
+                if (classInfo.internalName.startsWith(spec.sourceName) && classInfo.internalName[spec.sourceName.length] == '/') {
                     apiClassesList.add(classInfo.renameByPrefix(spec.sourceName, spec.targetName))
                 } else {
                     break
@@ -41,19 +41,19 @@ object SubstitutionProcessor {
         }
 
         if (i < classes.size) {
-            throw IllegalStateException("class substitution failed: ${classes[i].name}")
+            throw IllegalStateException("class substitution failed: ${classes[i].internalName}")
         }
 
         return ArchiveInfo(apiClassesList)
     }
 
     private fun ClassInfo.renameByPrefix(source: String, target: String): ClassInfo {
-        val newName = name.replaceRange(0, source.length, target)
+        val newName = internalName.replaceRange(0, source.length, target)
         return rename(newName)
     }
 
     private fun ClassInfo.modifySimpleName(newSimpleName: String): ClassInfo {
-        val newName = name.replaceAfterLast('/', newSimpleName, newSimpleName)
+        val newName = internalName.replaceAfterLast('/', newSimpleName, newSimpleName)
         return rename(newName)
     }
 
@@ -61,9 +61,9 @@ object SubstitutionProcessor {
         for (annotation in classInfo.annotations) {
             if (annotation.descriptor == Type.getDescriptor(Substitute::class.java)) {
                 var value = annotation.values["value"]
-                        ?: throw IllegalArgumentException("no value specified by @Substitute in ${classInfo.name}")
+                        ?: throw IllegalArgumentException("no value specified by @Substitute in ${classInfo.internalName}")
                 if (value !is String) {
-                    throw IllegalArgumentException("@Substitute's value from ${classInfo.name} is not String")
+                    throw IllegalArgumentException("@Substitute's value from ${classInfo.internalName} is not String")
                 }
 
                 value = value.replace('.', '/')

@@ -21,7 +21,7 @@ public class Plugin implements org.gradle.api.Plugin<Project> {
                     task.getLogger().warn("dump classes in {}", f);
                     ArchiveInfo archive = Parser.INSTANCE.parse(f);
                     for (ClassInfo classInfo : archive.getClasses()) {
-                        task.getLogger().warn("{}", classInfo.getName());
+                        task.getLogger().warn("{}", classInfo.getInternalName());
                     }
                 }
             });
@@ -36,7 +36,7 @@ public class Plugin implements org.gradle.api.Plugin<Project> {
                     ArchiveInfo archive = Parser.INSTANCE.parse(f);
                     ArchiveInfo hiddenApi = SubstitutionProcessor.INSTANCE.consume(archive);
                     for (ClassInfo classInfo : hiddenApi.getClasses()) {
-                        task.getLogger().warn("{}", classInfo.getName());
+                        task.getLogger().warn("{}", classInfo.getInternalName());
                     }
                 }
             });
