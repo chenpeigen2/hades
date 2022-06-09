@@ -1,5 +1,8 @@
 package com.miui.hades;
 
+import com.miui.hades.expose.ClassInfoLite;
+import com.miui.hades.expose.ClassInfoLiteParser;
+import com.miui.hades.gradle.utils.LogDiagnose;
 import com.miui.hades.jvm.ArchiveInfo;
 import com.miui.hades.jvm.ClassInfo;
 import com.miui.hades.jvm.Parser;
@@ -8,6 +11,7 @@ import org.gradle.api.Project;
 import org.gradle.api.file.FileCollection;
 
 import java.io.File;
+import java.util.List;
 
 @NonNullApi
 public class Plugin implements org.gradle.api.Plugin<Project> {
@@ -34,9 +38,9 @@ public class Plugin implements org.gradle.api.Plugin<Project> {
                 for (File f : exec.getInputs().getFiles()) {
                     task.getLogger().warn("dump classes in {}", f);
                     ArchiveInfo archive = Parser.INSTANCE.parse(f);
-                    ArchiveInfo hiddenApi = SubstitutionProcessor.INSTANCE.consume(archive);
-                    for (ClassInfo classInfo : hiddenApi.getClasses()) {
-                        task.getLogger().warn("{}", classInfo.getInternalName());
+                    List<ClassInfoLite> classes = ClassInfoLiteParser.INSTANCE.parseHiddenClasses(archive, new LogDiagnose(task.getLogger()));
+                    for (ClassInfoLite classInfo : classes) {
+                        task.getLogger().warn("{}", classInfo.getHiddenType().getInternalName());
                     }
                 }
             });
