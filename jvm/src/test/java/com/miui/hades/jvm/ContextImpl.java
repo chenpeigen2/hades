@@ -1,8 +1,6 @@
 package com.miui.hades.jvm;
 
-import com.miui.hades.annotation.Compiler;
 import com.miui.hades.annotation.Expose;
-import com.miui.hades.annotation.Implementation;
 
 @Expose("android.app.ContextImpl")
 public interface ContextImpl {
@@ -10,9 +8,6 @@ public interface ContextImpl {
     String getCallingPackage();
 
     static ContextImpl createSystemUiContext(ContextImpl systemContext, int displayId) {
-        throw Compiler.STUB;
+        throw new RuntimeException("stub");
     }
-
-    @Implementation
-    ContextImpl IMPL = Compiler.generate();
 }
