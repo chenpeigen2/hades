@@ -7,12 +7,27 @@
 
 buildscript {
     repositories {
-        google()
-        mavenCentral()
+        maven {
+            url = uri("https://artifactory.d.xiaomi.net/artifactory/aliyun-maven-google/")
+        }
+        maven {
+            url = uri("https://artifactory.d.xiaomi.net/artifactory/aliyun-maven-central/")
+        }
     }
 
     dependencies {
         classpath("com.android.tools.build:gradle:7.0.4")
         classpath("com.miui.hades:gradle-plugin")
+    }
+}
+
+allprojects {
+    repositories {
+        maven {
+            url = uri("https://artifactory.d.xiaomi.net/artifactory/aliyun-maven-google/")
+        }
+        maven {
+            url = uri("https://artifactory.d.xiaomi.net/artifactory/aliyun-maven-central/")
+        }
     }
 }

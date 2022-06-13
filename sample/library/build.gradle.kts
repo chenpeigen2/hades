@@ -5,10 +5,6 @@ plugins {
 group = "com.miui.hades.sample"
 version = "unspecified"
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
     compileOnly("com.miui.hades:annotation")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.8.1")

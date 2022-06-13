@@ -11,10 +11,6 @@ java {
 group = "com.miui.hades"
 version = "unspecified"
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
     implementation(project(":annotation"))
     api(project(":jvm"))

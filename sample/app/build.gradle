@@ -3,11 +3,6 @@ apply {
     plugin("com.miui.hades")
 }
 
-repositories {
-    google()
-    mavenCentral()
-}
-
 android {
     compileSdk 30
 

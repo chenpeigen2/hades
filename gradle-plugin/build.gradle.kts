@@ -12,10 +12,6 @@ java {
 group = "com.miui.hades"
 version = "unspecified"
 
-repositories {
-    mavenCentral()
-}
-
 gradlePlugin {
     plugins {
         create("com.miui.hades") {
