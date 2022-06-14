@@ -20,6 +20,13 @@ gradlePlugin {
             description = "expose hidden api"
             implementationClass = "com.miui.hades.Plugin"
         }
+
+        create("hades.stub") {
+            id = "com.miui.hades.stub"
+            displayName = "Hades Stub Compile Plugin"
+            description = "Plugin used for compiling hades stub library"
+            implementationClass = "com.miui.hades.gradle.StubPlugin"
+        }
     }
 }
 
