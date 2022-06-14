@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("com.miui.hades")
+    id("com.miui.hades.expose")
 }
 
 android {

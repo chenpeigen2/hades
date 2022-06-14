@@ -1,11 +1,11 @@
-package com.miui.hades.gradle
+package com.miui.hades.gradle.android
 
-interface StubOptions {
+interface CompileOptions {
     fun compileSdk(level: Int)
     fun compilePreviewSdk(preview: String)
 }
 
-open class StubOptionsImpl : StubOptions {
+open class CompileOptionsImpl : CompileOptions {
     private var _sdk = ""
     val sdk: String
         get() = _sdk

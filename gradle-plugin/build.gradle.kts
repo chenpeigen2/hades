@@ -14,11 +14,11 @@ version = "unspecified"
 
 gradlePlugin {
     plugins {
-        create("com.miui.hades") {
-            id = "com.miui.hades"
+        create("hades.expose") {
+            id = "com.miui.hades.expose"
             displayName = "plugin to resolve hidden api dependencies"
             description = "expose hidden api"
-            implementationClass = "com.miui.hades.Plugin"
+            implementationClass = "com.miui.hades.gradle.ExposePlugin"
         }
 
         create("hades.stub") {

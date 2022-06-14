@@ -1,13 +1,15 @@
 package com.miui.hades.gradle
 
+import com.miui.hades.gradle.android.CompileOptions
+import com.miui.hades.gradle.android.CompileOptionsImpl
 import com.miui.hades.gradle.android.SdkLoader
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
 open class StubPlugin : Plugin<Project> {
     override fun apply(target: Project) {
-        val sdkOptions = StubOptionsImpl()
-        target.extensions.add(StubOptions::class.java, "stub", sdkOptions)
+        val sdkOptions = CompileOptionsImpl()
+        target.extensions.add(CompileOptions::class.java, "stub", sdkOptions)
 
         target.afterEvaluate {
             if (sdkOptions.sdk.isNotEmpty()) {
