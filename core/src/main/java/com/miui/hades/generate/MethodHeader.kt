@@ -4,23 +4,25 @@ import com.miui.hades.jvm.TypeId
 import java.lang.reflect.Modifier
 
 class MethodHeader(
-    val modifiers: List<Int>,
+    private val modifier: Int,
+    private val returnType: TypeId,
     val name: String,
-    val returnType: TypeId,
     val parameters: List<Parameter>,
 ) {
     private fun modifierList(): String {
-        return modifiers
-            .map { Modifier.toString(it) }
-            .filter { it.isNotEmpty() }
-            .joinToString(" ")
+        return Modifier.toString(modifier)
     }
 
     fun isStatic(): Boolean {
-        return modifiers.contains(Modifier.STATIC)
+        return modifier and Modifier.STATIC == Modifier.STATIC
     }
 
     fun toJava(): String {
-        return "${modifierList()} ${returnType.className} $name(${parameters.joinToString(", ", transform = Parameter::toJava)})"
+        return "${modifierList()} ${returnType.className} $name(${
+            parameters.joinToString(
+                ", ",
+                transform = Parameter::toJava
+            )
+        })"
     }
 }

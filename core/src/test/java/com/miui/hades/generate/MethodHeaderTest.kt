@@ -11,7 +11,7 @@ internal class MethodHeaderTest {
     @Test
     fun `static void (int)`() {
         val header =
-            MethodHeader(listOf(Modifier.STATIC), "sample", TypeId.VOID, Parameter.generate(listOf(TypeId.INT)))
+            MethodHeader(Modifier.STATIC, TypeId.VOID, "sample", Parameter.generate(listOf(TypeId.INT)))
         assertEquals("static void sample(int param_0)", header.toJava())
     }
 }

@@ -11,21 +11,21 @@ import java.util.*
 class InterfaceTest {
     @Test
     fun baseInterfaceTest() {
-        val classModifiers = listOf(Modifier.PUBLIC, Modifier.SYNCHRONIZED, Modifier.STATIC)
-        val methodModifiers = listOf(Modifier.PUBLIC, Modifier.STATIC)
+        val classModifier = Modifier.PUBLIC or Modifier.SYNCHRONIZED or Modifier.STATIC
+        val methodModifier = Modifier.PUBLIC or Modifier.STATIC
         val staticMethod = MethodHeader(
-            methodModifiers, "add", TypeId.INT,
+            methodModifier, TypeId.INT, "add",
             Parameter.generate(listOf(TypeId.INT, TypeId.fromClass(String::class.java)))
         )
         val emptyMethod =
-            MethodHeader(Arrays.asList(Modifier.PUBLIC), "plus", TypeId.INT, ArrayList())
+            MethodHeader(Modifier.PUBLIC, TypeId.INT, "plus", ArrayList())
         val voidMethod = MethodHeader(
-            listOf(Modifier.PUBLIC), "voidFun", TypeId.VOID,
+            Modifier.PUBLIC, TypeId.VOID, "voidFun",
             Parameter.generate(listOf(TypeId.fromClass(File::class.java), TypeId.DOUBLE))
         )
         val anInterface = Interface(
-            classModifiers, "org.example", "Test", "com.android.Activity", "TestImpl",
-            Arrays.asList(staticMethod, emptyMethod, voidMethod)
+            classModifier, "org.example", "Test", "com.android.Activity", "TestImpl",
+            listOf(staticMethod, emptyMethod, voidMethod)
         ).toJava()
 
         val expected = """package org.example;

@@ -3,7 +3,7 @@ package com.miui.hades.generate
 import java.lang.reflect.Modifier
 
 class Interface(
-    private val modifiers: List<Int>,
+    private val modifier: Int,
     private val packageName: String,
     private val simpleName: String,
     private val exposedClassName: String,
@@ -22,18 +22,7 @@ class Interface(
         }
     }
 
-    private fun modifierList(): List<String> {
-        return buildList {
-            modifiers.forEach {
-                val s = parseModifier(it)
-                if (s.isNotEmpty()) {
-                    add(s)
-                }
-            }
-        }
-    }
-
-    private fun parseModifier(access: Int): String {
+    private fun modifierList(access: Int): String {
         return Modifier.toString(Modifier.classModifiers() and access)
     }
 
@@ -42,7 +31,7 @@ class Interface(
 package ${packageName};
 
 @Expose("$exposedClassName")
-${modifierList().joinToString(separator = " ")} interface $simpleName {
+${modifierList(modifier)} interface $simpleName {
 
 ${methods.joinToString(separator = "\n", transform = JavaFileFragment::toJava)}
 
