@@ -5,11 +5,11 @@ import java.lang.reflect.Modifier
 
 class MethodHeader(
     private val modifier: Int,
-    private val returnType: TypeId,
+    val returnType: TypeId,
     val name: String,
     val parameters: List<Parameter>,
 ) {
-    private fun modifierList(): String {
+    private fun modifierListString(): String {
         return Modifier.toString(modifier)
     }
 
@@ -18,7 +18,7 @@ class MethodHeader(
     }
 
     fun toJava(): String {
-        return "${modifierList()} ${returnType.className} $name(${
+        return "${modifierListString()} ${returnType.className} $name(${
             parameters.joinToString(
                 ", ",
                 transform = Parameter::toJava

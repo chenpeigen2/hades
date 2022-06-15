@@ -27,14 +27,13 @@ class InterfaceTest {
             classModifier, "org.example", "Test", "com.android.Activity", "TestImpl",
             listOf(staticMethod, emptyMethod, voidMethod)
         ).toJava()
-
         val expected = """package org.example;
 
 @Expose("com.android.Activity")
 public static interface Test {
 
-	public static int add(int param_0, java.lang.String param_1){
-	    TestImpl.add(param_0, param_1);
+	public static int add(int param_0, java.lang.String param_1) {
+	   return TestImpl.add(param_0, param_1);
 	}
 
 	public int plus();

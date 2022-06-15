@@ -22,8 +22,8 @@ class Interface(
         }
     }
 
-    private fun modifierList(access: Int): String {
-        return Modifier.toString(Modifier.classModifiers() and access)
+    private fun modifierListString(): String {
+        return Modifier.toString(Modifier.classModifiers() and modifier)
     }
 
     fun toJava(): String {
@@ -31,7 +31,7 @@ class Interface(
 package ${packageName};
 
 @Expose("$exposedClassName")
-${modifierList(modifier)} interface $simpleName {
+${modifierListString()} interface $simpleName {
 
 ${methods.joinToString(separator = "\n", transform = JavaFileFragment::toJava)}
 
