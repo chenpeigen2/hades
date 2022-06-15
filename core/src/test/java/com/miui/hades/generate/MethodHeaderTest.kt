@@ -1,5 +1,6 @@
 package com.miui.hades.generate
 
+import com.miui.hades.jvm.TypeId
 import org.junit.jupiter.api.Test
 
 import org.junit.jupiter.api.Assertions.*
@@ -9,7 +10,8 @@ internal class MethodHeaderTest {
 
     @Test
     fun `static void (int)`() {
-        val header = MethodHeader(listOf(Modifier.STATIC), "sample", Void.TYPE, listOf(Int::class.java))
+        val header =
+            MethodHeader(listOf(Modifier.STATIC), "sample", TypeId.VOID, Parameter.generate(listOf(TypeId.INT)))
         assertEquals("static void sample(int param_0)", header.toJava())
     }
 }

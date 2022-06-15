@@ -1,12 +1,18 @@
 package com.miui.hades.jvm;
 
+import org.objectweb.asm.Type;
+
 import static org.objectweb.asm.Type.getObjectType;
 import static org.objectweb.asm.Type.getType;
 
 public class TypeId {
+    public static final TypeId VOID = new TypeId(Type.VOID_TYPE);
+    public static final TypeId INT = new TypeId(Type.INT_TYPE);
+    public static final TypeId DOUBLE = new TypeId(Type.DOUBLE_TYPE);
+
     private org.objectweb.asm.Type type;
 
-    public TypeId(org.objectweb.asm.Type type) {
+    private TypeId(org.objectweb.asm.Type type) {
         this.type = type;
     }
 

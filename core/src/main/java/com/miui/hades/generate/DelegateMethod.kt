@@ -10,9 +10,10 @@ class DelegateMethod(private val methodHeader: MethodHeader, private val receive
      *      instanceName.method(parameters)
      */
     override fun toJava(): String {
-        return """${methodHeader.toJava()}{
-    ${receiver}.${methodHeader.name}(${methodHeader.parameterNames.joinToString(", ")});
-}
+        return """
+    ${methodHeader.toJava()}{
+        ${receiver}.${methodHeader.name}(${methodHeader.parameters.map(Parameter::name).joinToString(", ")});
+    }
 """
     }
 }

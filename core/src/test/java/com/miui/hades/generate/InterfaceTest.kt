@@ -1,5 +1,6 @@
 package com.miui.hades.generate
 
+import com.miui.hades.jvm.TypeId
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertIterableEquals
 import org.junit.jupiter.api.Test
@@ -13,16 +14,14 @@ class InterfaceTest {
         val classModifiers = listOf(Modifier.PUBLIC, Modifier.SYNCHRONIZED, Modifier.STATIC)
         val methodModifiers = listOf(Modifier.PUBLIC, Modifier.STATIC)
         val staticMethod = MethodHeader(
-            methodModifiers, "add", Int::class.javaPrimitiveType!!, listOf(
-                Int::class.java, String::class.java
-            )
+            methodModifiers, "add", TypeId.INT,
+            Parameter.generate(listOf(TypeId.INT, TypeId.fromClass(String::class.java)))
         )
         val emptyMethod =
-            MethodHeader(Arrays.asList(Modifier.PUBLIC), "plus", Int::class.javaPrimitiveType!!, ArrayList())
+            MethodHeader(Arrays.asList(Modifier.PUBLIC), "plus", TypeId.INT, ArrayList())
         val voidMethod = MethodHeader(
-            listOf(Modifier.PUBLIC), "voidFun", Void.TYPE, Arrays.asList(
-                File::class.java, Double::class.java
-            )
+            listOf(Modifier.PUBLIC), "voidFun", TypeId.VOID,
+            Parameter.generate(listOf(TypeId.fromClass(File::class.java), TypeId.DOUBLE))
         )
         val anInterface = Interface(
             classModifiers, "org.example", "Test", "com.android.Activity", "TestImpl",
