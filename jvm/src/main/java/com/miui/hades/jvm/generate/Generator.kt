@@ -21,7 +21,7 @@ object Generator {
         classNode.name = internalName
         classNode.signature = signature
         classNode.superName = "java/lang/Object"
-        methods?.forEach {
+        methods.forEach {
             classNode.methods.add(it.toAsmNode())
         }
         return classNode
@@ -41,13 +41,13 @@ object Generator {
         instructions.add(InsnNode(Opcodes.DUP))
         instructions.add(LdcInsnNode("stub"))
         instructions.add(
-                MethodInsnNode(
-                        Opcodes.INVOKESPECIAL,
-                        "java/lang/RuntimeException",
-                        "<init>",
-                        "(Ljava/lang/String;)V",
-                        false
-                )
+            MethodInsnNode(
+                Opcodes.INVOKESPECIAL,
+                "java/lang/RuntimeException",
+                "<init>",
+                "(Ljava/lang/String;)V",
+                false
+            )
         )
         instructions.add(InsnNode(Opcodes.ATHROW))
     }

@@ -7,7 +7,7 @@ import java.lang.reflect.Modifier
 class AsmParserImplTest {
     @Test
     fun testParseClass() {
-        val classInfo = Parser.parseClass(javaClass.getResourceAsStream("ContextImpl.class"))
+        val classInfo = javaClass.getResourceAsStream("ContextImpl.class")?.let { Parser.parseClass(it) }
         val expected = ClassInfo(
             "com/miui/hades/jvm/ContextImpl",
             Modifier.PUBLIC or Modifier.ABSTRACT or Modifier.INTERFACE,
@@ -18,7 +18,10 @@ class AsmParserImplTest {
                     false
                 ),
             ),
-            false,
+            null,
+            null,
+            "java/lang/Object",
+            listOf(),
             null,
             listOf(
                 MethodInfo(
@@ -37,16 +40,9 @@ class AsmParserImplTest {
                         LocalVariableInfo(0, "systemContext", "Lcom/miui/hades/jvm/ContextImpl;"),
                         LocalVariableInfo(1, "displayId", "I")
                     )
-                ),
-                MethodInfo(
-                    "<clinit>",
-                    "()V",
-                    Modifier.STATIC,
-                    emptyList(),
-                    emptyList()
                 )
             )
         )
-        Assertions.assertEquals(expected, classInfo)
+        Assertions.assertEquals(classInfo.toString(), expected.toString())
     }
 }
