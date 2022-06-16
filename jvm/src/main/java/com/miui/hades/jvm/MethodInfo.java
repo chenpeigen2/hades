@@ -1,7 +1,11 @@
 package com.miui.hades.jvm;
 
+import org.objectweb.asm.Type;
+
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class MethodInfo {
     private String name;
@@ -9,6 +13,7 @@ public class MethodInfo {
     private int access;
     private List<AnnotationInfo> annotations;
     private List<LocalVariableInfo> localVariables;
+    private Type type;
 
     MethodInfo(String name, String descriptor, int access, List<AnnotationInfo> annotations,
                List<LocalVariableInfo> localVariables) {
@@ -17,6 +22,7 @@ public class MethodInfo {
         this.access = access;
         this.annotations = annotations;
         this.localVariables = localVariables;
+        this.type = Type.getMethodType(descriptor);
     }
 
     public String getName() {
@@ -37,6 +43,16 @@ public class MethodInfo {
 
     public List<LocalVariableInfo> getLocalVariables() {
         return localVariables;
+    }
+
+    public TypeId getReturnType() {
+        return new TypeId(type.getReturnType());
+    }
+
+    public List<TypeId> getParameterTypes() {
+        return Arrays.stream(type.getArgumentTypes())
+                .map(TypeId::new)
+                .collect(Collectors.toList());
     }
 
     @Override
