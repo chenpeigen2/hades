@@ -60,12 +60,15 @@ private class AsmParserImpl : BytecodeParser {
         }
 
         return ClassInfo(
-                node.name,
-                node.access,
-                annotations,
-                node.nestHostClass != null || node.outerClass != null,
-                node.signature,
-                methods
+            node.name,
+            node.access,
+            annotations,
+            node.nestHostClass,
+            node.outerClass,
+            node.superName,
+            node.interfaces,
+            node.signature,
+            methods
         )
     }
 
