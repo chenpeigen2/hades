@@ -38,6 +38,7 @@ class ExposePlugin : Plugin<Project> {
         val generatedSourceDir = project.layout.buildDirectory.dir("$FN_HADES_OUT/sources")
         val generateExposingSources =
             project.tasks.register("generateHiddenApiSources", GenerateExposeSources::class.java) {
+                it.group = "hidden-api"
                 it.stubs = hiddenApiList
                 it.destinationDir.set(generatedSourceDir)
             }
@@ -62,6 +63,7 @@ class ExposePlugin : Plugin<Project> {
 
         val classesDir = project.layout.buildDirectory.dir("$FN_HADES_OUT/classes")
         val compileHiddenApiTask = project.tasks.register("compileHiddenApiSources", JavaCompile::class.java) {
+            it.group = "hidden-api"
             it.source(generatedSourceDir)
             it.classpath = project.files(androidJar).plus(hiddenApiCompile)
             it.destinationDirectory.set(classesDir)
