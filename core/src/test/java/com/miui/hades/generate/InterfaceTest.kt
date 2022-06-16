@@ -29,6 +29,8 @@ class InterfaceTest {
         ).toJava()
         val expected = """package org.example;
 
+import com.miui.hades.annotation.Expose;
+
 @Expose("com.android.Activity")
 public static interface Test {
 

@@ -4,9 +4,11 @@ import com.miui.hades.gradle.android.CompileOptions
 import com.miui.hades.gradle.android.CompileOptionsImpl
 import com.miui.hades.gradle.android.GradlePlugin
 import com.miui.hades.gradle.android.SdkLoader
+import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.file.FileCollection
+import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
 
 private const val FN_HADES_OUT = "miui.hades"
@@ -55,18 +57,26 @@ class ExposePlugin : Plugin<Project> {
         }
 
         val androidJar = SdkLoader(project).getAndroidJar(sdkVersion)
+        val hiddenApiCompile = project.configurations.create("hiddenApiCompile")
+        project.dependencies.add(hiddenApiCompile.name, "com.miui.hades:annotation")
+
         val classesDir = project.layout.buildDirectory.dir("$FN_HADES_OUT/classes")
         val compileHiddenApiTask = project.tasks.register("compileHiddenApiSources", JavaCompile::class.java) {
             it.source(generatedSourceDir)
-            it.classpath = project.files(androidJar)
+            it.classpath = project.files(androidJar).plus(hiddenApiCompile)
             it.destinationDirectory.set(classesDir)
+            it.sourceCompatibility = JavaVersion.VERSION_1_8.toString()
+            it.targetCompatibility = JavaVersion.VERSION_1_8.toString()
             it.dependsOn(generateExposingSources)
         }
 
+        val artifactDir = project.layout.buildDirectory.dir("$FN_HADES_OUT/artifact")
+        val artifactHiddenApiTask = project.tasks.register("jarHiddenApiClasses", Jar::class.java) {
+            it.from(compileHiddenApiTask)
+            it.destinationDirectory.set(artifactDir)
+        }
+
         project.dependencies.add("compileOnly", hiddenApiList)
-        project.dependencies.add("runtimeOnly",
-            project.fileTree(classesDir) {
-                it.builtBy(compileHiddenApiTask)
-            })
+        project.dependencies.add("runtimeOnly", project.files(artifactHiddenApiTask))
     }
 }

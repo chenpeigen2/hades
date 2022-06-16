@@ -1,4 +1,7 @@
 package com.miui.hades.sample.internal.app;
 
-public class Sample {
+import com.miui.hades.annotation.Expose;
+
+@Expose("android.app.Activity")
+public interface Sample {
 }

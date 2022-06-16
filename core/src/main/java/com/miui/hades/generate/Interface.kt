@@ -4,12 +4,12 @@ import java.lang.reflect.Modifier
 
 class Interface(
     private val modifier: Int,
-    private val packageName: String,
-    private val simpleName: String,
+    override val packageName: String,
+    override val simpleName: String,
     private val exposedClassName: String,
     implClassName: String,
     methodHeaders: List<MethodHeader>,
-) {
+) : JavaFileProducer {
     private val methods = mutableListOf<JavaFileFragment>()
 
     init {
@@ -30,6 +30,8 @@ class Interface(
         return """
 package ${packageName};
 
+import com.miui.hades.annotation.Expose;
+
 @Expose("$exposedClassName")
 ${modifierListString()} interface $simpleName {
 
@@ -37,4 +39,9 @@ ${methods.joinToString(separator = "\n", transform = JavaFileFragment::toJava)}
 
 }"""
     }
+
+    override val content: String
+        get() {
+            return toJava()
+        }
 }
