@@ -12,12 +12,29 @@ public class TypeId {
 
     private org.objectweb.asm.Type type;
 
-    private TypeId(org.objectweb.asm.Type type) {
+    TypeId(org.objectweb.asm.Type type) {
         this.type = type;
     }
 
     public String getClassName() {
         return type.getClassName();
+    }
+
+    public String getPackageName() {
+        /*
+         * copied from getPackageName() from java.lang.Class of java 9
+         */
+        String pn;
+        Type t = type.getSort() == Type.ARRAY ? type.getElementType() : type;
+
+        if (isPrimitive(t)) {
+            pn = "java.lang";
+        } else {
+            String cn = getClassName();
+            int dot = cn.lastIndexOf('.');
+            pn = (dot != -1) ? cn.substring(0, dot).intern() : "";
+        }
+        return pn;
     }
 
     public String getInternalName() {
@@ -39,6 +56,19 @@ public class TypeId {
     @Override
     public int hashCode() {
         return type.hashCode();
+    }
+
+    private static boolean isPrimitive(Type type) {
+        int sort = type.getSort();
+        return sort == Type.VOID ||
+                sort == Type.BOOLEAN ||
+                sort == Type.CHAR ||
+                sort == Type.BYTE ||
+                sort == Type.SHORT ||
+                sort == Type.INT ||
+                sort == Type.FLOAT ||
+                sort == Type.LONG ||
+                sort == Type.DOUBLE;
     }
 
     public static TypeId fromClassName(String name) {
