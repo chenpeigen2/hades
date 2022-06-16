@@ -20,13 +20,17 @@ class ClassDefParser(private val classInfo: ClassInfo, private val diagnose: Dia
     private val linkers = mutableListOf<LinkerDef>()
     private val constructors = mutableListOf<ConstructorDef>()
     private val methods = mutableListOf<MethodDef>()
+    private val fields = mutableListOf<FieldDef>()
 
     fun parse(): ClassDef {
         val headerParser = ClassHeaderParser(classInfo, diagnose)
-        return ClassDef(headerParser.parse())
+        val header = headerParser.parse()
+        parseMethods(header)
+        return ClassDef(header, linkers, constructors, methods, fields)
     }
 
     private fun parseMethods(header: ClassHeader) {
+        val fieldsParser = FieldsParser()
         for (method in classInfo.methods) {
             if (!Modifier.isStatic(method.access) && !Modifier.isAbstract(method.access)) {
                 throw ParseException("parse ${method.name} failed: default method is not supported")
@@ -43,12 +47,15 @@ class ClassDefParser(private val classInfo: ClassInfo, private val diagnose: Dia
             }
 
             when (annotation?.descriptor) {
-                null -> methods.add(MethodDef(method.name, Modifier.isStatic(method.access), method.parameterTypes, method.returnType))
+                null -> methods.add(
+                    MethodDef(method.name, Modifier.isStatic(method.access), method.parameterTypes, method.returnType)
+                )
                 CONSTRUCTOR -> constructors.add(ConstructorParser(header, method).parse())
-                GETTER -> TODO()
-                SETTER -> TODO()
+                GETTER -> fieldsParser.consumeGetter(method, annotation)
+                SETTER -> fieldsParser.consumeSetter(method, annotation)
                 LINKER -> linkers.add(LinkerParser(header, method).parse())
             }
         }
+        fields.addAll(fieldsParser.parse())
     }
 }
