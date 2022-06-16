@@ -29,7 +29,7 @@ abstract class GenerateExposeSources : DefaultTask() {
         val diagnose = LogDiagnose(project.logger)
 
         for (classInfo in archive.classes) {
-            val exposeDef = ClassDefParser.parse(classInfo, diagnose)
+            val exposeDef = ClassDefParser(classInfo, diagnose).parse()
             val unit = Assembler.assemble(exposeDef)
 
             output(unit.interfaceFile)
