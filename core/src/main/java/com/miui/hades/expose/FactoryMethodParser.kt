@@ -6,11 +6,11 @@ import java.lang.reflect.Modifier
 object FactoryMethodParserHelper {
     internal fun verifyAccessAndReturnType(classHeader: ClassHeader, methodInfo: MethodInfo) {
         if (!Modifier.isStatic(methodInfo.access)) {
-            throw ParseException("Constructor/Linker(${methodInfo.descriptor}) should be static.")
+            throw ParseException("Constructor/BoxingMethod(${methodInfo.descriptor}) should be static.")
         }
 
         if (methodInfo.returnType.className != classHeader.fullName) {
-            throw ParseException("Constructor/Linker(${methodInfo.descriptor}) return type mismatch.")
+            throw ParseException("Constructor/BoxingMethod(${methodInfo.descriptor}) return type mismatch.")
         }
     }
 }

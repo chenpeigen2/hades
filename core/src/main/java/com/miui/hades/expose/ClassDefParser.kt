@@ -1,9 +1,10 @@
 package com.miui.hades.expose
 
+import com.miui.hades.annotation.Boxing
 import com.miui.hades.annotation.Constructor
 import com.miui.hades.annotation.Getter
-import com.miui.hades.annotation.Linker
 import com.miui.hades.annotation.Setter
+import com.miui.hades.annotation.Unboxing
 import com.miui.hades.jvm.AnnotationInfo
 import com.miui.hades.jvm.ClassInfo
 import com.miui.hades.jvm.utils.Types
@@ -13,11 +14,13 @@ import java.lang.reflect.Modifier
 private val CONSTRUCTOR = Types.getDescriptor(Constructor::class.java)
 private val GETTER = Types.getDescriptor(Getter::class.java)
 private val SETTER = Types.getDescriptor(Setter::class.java)
-private val LINKER = Types.getDescriptor(Linker::class.java)
-private val METHOD_ANNOTATIONS = listOf(CONSTRUCTOR, GETTER, SETTER, LINKER)
+private val BOXING = Types.getDescriptor(Boxing::class.java)
+private val UNBOXING = Types.getDescriptor(Unboxing::class.java)
+private val METHOD_ANNOTATIONS = listOf(CONSTRUCTOR, GETTER, SETTER, BOXING, UNBOXING)
 
 class ClassDefParser(private val classInfo: ClassInfo, private val diagnose: Diagnose) {
-    private val linkers = mutableListOf<LinkerDef>()
+    private val boxingMethod = mutableListOf<BoxingMethodDef>()
+    private val unboxingMethod = mutableListOf<UnboxingMethodDef>()
     private val constructors = mutableListOf<ConstructorDef>()
     private val methods = mutableListOf<MethodDef>()
     private val fields = mutableListOf<FieldDef>()
@@ -26,7 +29,18 @@ class ClassDefParser(private val classInfo: ClassInfo, private val diagnose: Dia
         val headerParser = ClassHeaderParser(classInfo, diagnose)
         val header = headerParser.parse()
         parseMethods(header)
-        return ClassDef(header, linkers, constructors, methods, fields)
+        if (boxingMethod.size > 1) {
+            throw ParseException("too many ${Boxing::class.java.name} in ${classInfo.internalName}")
+        }
+        if (unboxingMethod.size > 1) {
+            throw ParseException("too many ${Unboxing::class.java.name} in ${classInfo.internalName}")
+        }
+
+        return ClassDef(
+            header,
+            boxingMethod.singleOrNull(), unboxingMethod.singleOrNull(),
+            constructors, methods, fields
+        )
     }
 
     private fun parseMethods(header: ClassHeader) {
@@ -53,7 +67,8 @@ class ClassDefParser(private val classInfo: ClassInfo, private val diagnose: Dia
                 CONSTRUCTOR -> constructors.add(ConstructorParser(header, method).parse())
                 GETTER -> fieldsParser.consumeGetter(method, annotation)
                 SETTER -> fieldsParser.consumeSetter(method, annotation)
-                LINKER -> linkers.add(LinkerParser(header, method).parse())
+                BOXING -> boxingMethod.add(BoxingMethodParser(header, method).parse())
+                UNBOXING -> unboxingMethod.add(UnboxingMethodParser(header, method).parse())
             }
         }
         fields.addAll(fieldsParser.parse())
